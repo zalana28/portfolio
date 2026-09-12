@@ -1,0 +1,805 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+<meta name="theme-color" content="#0A0C0E" />
+<link rel="preload" as="image" href="assets/logo-mark.png" />
+<link rel="preload" as="image" href="assets/portrait.jpg" />
+<meta property="og:type" content="website" />
+<meta property="og:title" content="Zaki Maulana — Web3 / EVM Engineer" />
+<meta property="og:description" content="Solidity, React, TypeScript. Building secure on-chain experiences — crypto native since 2018." />
+<meta property="og:image" content="https://zalana28.github.io/portfolio/assets/logo-full.png" />
+<meta property="og:url" content="https://zalana28.github.io/portfolio/" />
+<meta name="twitter:card" content="summary" />
+<title>Zaki Maulana — Web3 / EVM Engineer</title>
+<meta name="description" content="Portfolio of Zaki Maulana (zalana28) — Web3 / EVM Engineer. Solidity, React, TypeScript. Building secure on-chain experiences." />
+<link rel="icon" type="image/png" href="assets/logo-mark.png" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Syne:wght@600;700;800&family=Sora:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root {
+    --ground: #0A0C0E;
+    --ground-2: #101317;
+    --ink: #EDE7DC;
+    --ink-2: #9EA5A8;
+    --muted: #6C7378;
+    --amber: #E8913C;
+    --teal: #2E6B72;
+    --hair: rgba(237,231,220,.13);
+    --syne: "Syne", sans-serif;
+    --sora: "Sora", sans-serif;
+  }
+  * { margin:0; padding:0; box-sizing:border-box; }
+  html { scroll-behavior:smooth; overflow-x:clip; }
+  body { background:var(--ground); color:var(--ink); font-family:var(--sora); overflow-x:clip; }
+  ::selection { background:var(--amber); color:var(--ground); }
+  ::-webkit-scrollbar { width:10px; }
+  ::-webkit-scrollbar-track { background:var(--ground); }
+  ::-webkit-scrollbar-thumb { background:#22282c; border-radius:99px; }
+
+  .label { font-size:10.5px; letter-spacing:.15em; text-transform:uppercase; color:var(--ink-2); font-weight:500; }
+  .label.amber { color:var(--amber); }
+  .label.teal { color:var(--teal); }
+
+  /* ============ slot roll text ============ */
+  .roll { display:inline-flex; overflow:hidden; vertical-align:bottom; }
+  .roll .col { display:inline-flex; flex-direction:column;
+    transition:transform var(--dur,.55s) cubic-bezier(.2,.7,.2,1);
+    transition-delay:var(--dly,0ms); will-change:transform; }
+  .roll .col span { display:block; height:1.2em; line-height:1.2em; white-space:pre; }
+  .num-roll { font-variant-numeric:tabular-nums; }
+
+  /* ================= NAV ================= */
+  nav { position:fixed; top:0; left:0; right:0; z-index:200; height:58px;
+    background:rgba(10,12,14,.72); backdrop-filter:blur(14px); -webkit-backdrop-filter:blur(14px);
+    border-bottom:1px solid var(--hair); }
+  .nav-inner { max-width:1280px; margin:auto; height:100%; padding:0 28px;
+    display:flex; align-items:center; justify-content:space-between; }
+  .brand { display:flex; align-items:center; text-decoration:none; }
+  .brand-mark { height:36px; width:auto; mix-blend-mode:screen; transition:transform .3s; }
+  .brand:hover .brand-mark { transform:scale(1.08) rotate(-3deg); }
+  .nav-links { display:flex; gap:26px; list-style:none; align-items:center; }
+  .nav-links a { font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--ink-2);
+    text-decoration:none; font-weight:500; transition:color .2s; }
+  .nav-links a:hover { color:var(--amber); }
+  .pill { font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; font-weight:600;
+    color:var(--ground); background:var(--ink); text-decoration:none;
+    padding:9px 18px; border-radius:999px; transition:background .2s, color .2s; }
+  .pill:hover { background:var(--amber); }
+  .pill.ghost { background:transparent; color:var(--ink); border:1px solid var(--hair); }
+  .pill.ghost:hover { border-color:var(--amber); color:var(--amber); background:transparent; }
+
+  /* ================= PORTAL HERO ================= */
+  .hero { height:250vh; position:relative; }
+  .stage { position:sticky; top:0; height:100vh; overflow:hidden; isolation:isolate; }
+  .stage .art { position:absolute; inset:0; width:100%; height:100%; transform:scale(1.12); will-change:transform; }
+  .stage .art img { position:absolute; inset:0; width:100%; height:100%; object-fit:cover; object-position:center 30%; }
+  .duotone { position:absolute; inset:0; mix-blend-mode:overlay; opacity:0;
+    background:linear-gradient(115deg, var(--amber), var(--teal)); pointer-events:none; }
+  .veil { position:absolute; inset:0; pointer-events:none;
+    background:radial-gradient(120% 90% at 50% 42%, transparent 42%, rgba(10,12,14,.78) 100%); }
+  .panel { position:absolute; top:0; bottom:0; width:52%; background:var(--ground-2); will-change:transform; z-index:2; }
+  .panel-l { left:0; border-right:1px solid var(--hair); }
+  .panel-r { right:0; border-left:1px solid var(--hair); }
+  .panel .meta { position:absolute; padding:150px 34px; }
+  .panel-l .meta { left:0; }
+  .panel-r .meta { right:0; text-align:right; }
+
+  .dot-fly { position:absolute; left:50%; top:50%; width:7px; height:7px; border-radius:50%;
+    margin:-3.5px 0 0 -3.5px; will-change:transform; z-index:3; }
+  .dot-fly.a { background:var(--amber); box-shadow:0 0 18px 2px rgba(232,145,60,.55); }
+  .dot-fly.t { background:var(--teal); box-shadow:0 0 18px 2px rgba(46,107,114,.65); }
+
+  .portal-title { position:absolute; left:50%; top:50%; transform:translate(-50%,-50%);
+    width:max-content; text-align:center; z-index:5; will-change:transform; }
+  .portal-title h1 { font-family:var(--syne); font-weight:800; font-size:clamp(40px, 6.6vw, 96px);
+    letter-spacing:.01em; line-height:1.05; white-space:nowrap; will-change:letter-spacing; }
+  .portal-title .half-l, .portal-title .half-r { display:inline-block; will-change:transform; }
+  .portal-title .half-r b { color:var(--amber); font-weight:800; }
+  .portal-sub { margin-top:22px; display:flex; gap:26px; justify-content:center; flex-wrap:wrap; }
+
+  .edge-meta { position:absolute; left:0; right:0; z-index:6; display:flex; justify-content:space-between;
+    padding:0 34px; pointer-events:none; }
+  .edge-top { top:78px; }
+  .edge-bottom { bottom:30px; }
+
+  /* ================= COMMON ================= */
+  .wrap { max-width:1280px; margin:auto; padding:0 28px; }
+  section { position:relative; }
+
+  /* ================= STATEMENT ================= */
+  .statement { min-height:100vh; display:flex; align-items:center; padding:120px 0; }
+  .st-grid { display:grid; grid-template-columns:1fr auto; gap:40px; align-items:center; width:100%; }
+  .st-num { font-family:var(--syne); font-weight:800; font-size:clamp(90px, 14vw, 210px); line-height:.9;
+    color:transparent; -webkit-text-stroke:1px rgba(237,231,220,.22); }
+  .statement h2 { font-family:var(--syne); font-weight:700; letter-spacing:-.025em;
+    font-size:clamp(24px, 3.6vw, 52px); line-height:1.22; max-width:22ch; margin-top:26px; }
+  .statement h2 em { font-style:normal; color:var(--amber); }
+  .st-floating { position:absolute; right:-120px; top:50%; width:300px; height:300px;
+    opacity:.42; will-change:transform; pointer-events:none; }
+  .st-floating svg { width:100%; height:100%; border-radius:50%; }
+  @media (max-width:900px) { .st-floating { display:none; } }
+
+  /* ================= WORK / DECK ================= */
+  .releases { padding:130px 0; }
+  .rel-grid { display:grid; grid-template-columns:1fr 1fr; gap:70px; align-items:center; }
+  .releases h2 { font-family:var(--syne); font-weight:700; letter-spacing:-.03em;
+    font-size:clamp(34px, 4.6vw, 64px); line-height:1.05; margin:18px 0 22px; }
+  .releases .lede { color:var(--ink-2); font-size:15px; line-height:1.75; max-width:44ch; margin-bottom:34px; }
+  .btn-row { display:flex; gap:12px; flex-wrap:wrap; }
+
+  .deck-zone { display:flex; flex-direction:column; align-items:center; gap:20px; }
+  .deck { position:relative; width:min(440px, 82vw); aspect-ratio:1; outline:none; touch-action:pan-y;
+    cursor:grab; margin-bottom:44px; }
+  .deck:focus-visible { box-shadow:0 0 0 1px var(--amber); border-radius:18px; }
+  .deck:active { cursor:grabbing; }
+  .card { position:absolute; inset:0; border-radius:18px; background:var(--ground-2);
+    border:1px solid var(--hair); box-shadow:0 24px 60px rgba(0,0,0,.55), 0 2px 8px rgba(0,0,0,.4);
+    display:flex; flex-direction:column; overflow:hidden; user-select:none; will-change:transform;
+    text-decoration:none; color:var(--ink); }
+  .card .cover { flex:1; position:relative; overflow:hidden; }
+  .card .cover svg { width:100%; height:100%; display:block; }
+  .card .cinfo { display:flex; justify-content:space-between; align-items:baseline; padding:16px 18px; gap:10px; }
+  .card .cinfo .t { font-family:var(--syne); font-weight:700; font-size:16px; letter-spacing:-.01em; }
+  .card .cinfo .c { font-size:10.5px; letter-spacing:.12em; color:var(--muted); text-transform:uppercase; white-space:nowrap; }
+  .deck-hint { font-size:10.5px; letter-spacing:.15em; text-transform:uppercase; color:var(--muted); }
+  .deck-dots { display:flex; gap:8px; }
+  .deck-dots i { width:5px; height:5px; border-radius:50%; background:var(--hair); transition:background .25s; }
+  .deck-dots i.on { background:var(--amber); }
+
+  /* ================= STACK ================= */
+  .roster { padding:110px 0; }
+  .sec-label { margin-bottom:34px; }
+  .rrow { display:grid; grid-template-columns:180px 1fr auto; gap:24px; align-items:baseline;
+    padding:26px 6px; border-top:1px solid var(--hair); transition:background .25s, padding-left .25s; }
+  .rrow:last-child { border-bottom:1px solid var(--hair); }
+  .rrow:hover { background:var(--ground-2); padding-left:18px; }
+  .rrow .rname { font-family:var(--syne); font-weight:700; letter-spacing:-.02em; font-size:clamp(22px, 3vw, 34px); }
+  .rrow .rlist { font-size:11px; letter-spacing:.1em; text-transform:uppercase; color:var(--muted); text-align:right; max-width:340px; }
+  .rrow .rlist b { color:var(--teal); font-weight:600; }
+
+  /* ================= TIMELINE ================= */
+  .dates { padding:20px 0 130px; }
+  table { width:100%; border-collapse:collapse; }
+  thead th { font-size:10.5px; letter-spacing:.15em; text-transform:uppercase; color:var(--muted);
+    font-weight:500; text-align:left; padding:0 6px 14px; border-bottom:1px solid var(--hair); }
+  thead th:last-child, tbody td:last-child { text-align:right; }
+  tbody td { padding:22px 6px; border-bottom:1px solid var(--hair); font-size:14px; color:var(--ink-2); }
+  tbody td.city { font-family:var(--syne); font-weight:700; font-size:clamp(18px, 2.2vw, 24px);
+    letter-spacing:-.02em; color:var(--ink); }
+  tbody td .sub { display:block; font-family:var(--sora); font-size:11px; letter-spacing:.1em;
+    text-transform:uppercase; color:var(--muted); margin-top:4px; }
+  tbody tr { transition:background .2s; }
+  tbody tr:hover { background:var(--ground-2); }
+  .dcode { font-family:var(--sora); font-size:11px; letter-spacing:.12em; color:var(--teal); text-transform:uppercase; }
+
+  @media (max-width:760px) {
+    thead { display:none; }
+    tbody tr { display:grid; grid-template-columns:1fr 1fr; gap:6px 16px; padding:20px 6px; }
+    tbody td { border:none; padding:0; }
+    tbody td.city { grid-column:1 / -1; }
+    tbody td:last-child { text-align:left; }
+  }
+
+  /* ================= CLOSE ================= */
+  .close { padding:130px 0 0; }
+  .close-grid { display:flex; justify-content:space-between; align-items:flex-end; gap:40px; flex-wrap:wrap; margin-bottom:60px; }
+  .close h2 { font-family:var(--syne); font-weight:800; letter-spacing:-.03em; font-size:clamp(34px, 5vw, 72px); line-height:1.02; }
+  .close h2 em { font-style:normal; color:var(--amber); }
+  .fineprint { color:var(--muted); font-size:11.5px; line-height:1.8; max-width:52ch; margin-top:18px; }
+  .footer-strip { border-top:1px solid var(--hair); padding:20px 0; display:flex; justify-content:space-between; gap:16px; flex-wrap:wrap; }
+  .footer-strip span { font-size:10.5px; letter-spacing:.12em; text-transform:uppercase; color:var(--muted); }
+  .giant { overflow:hidden; margin-top:26px; }
+  .giant h3 { font-family:var(--syne); font-weight:800; font-size:13.5vw; line-height:.8;
+    letter-spacing:-.03em; text-align:center; transform:translateY(16%); white-space:nowrap; }
+  .giant h3 b { color:var(--amber); font-weight:800; }
+
+  /* ================= MOTION ================= */
+  html.rm .reveal { opacity:0; transform:translateY(26px); transition:opacity .8s ease, transform .8s ease; }
+  html.rm .reveal.in { opacity:1; transform:none; }
+  html.no-motion .panel-l { transform:translateX(-110%) !important; }
+  html.no-motion .panel-r { transform:translateX(110%) !important; }
+  html.no-motion .stage .art { transform:scale(1); }
+  html.no-motion .duotone { opacity:.18; }
+  html.no-motion .portal-title h1 { letter-spacing:-.03em; }
+  @media (prefers-reduced-motion: reduce) { html { scroll-behavior:auto; } }
+
+  /* ================= LOADER ================= */
+  html.lock, html.lock body { overflow:hidden; }
+  #loader { position:fixed; inset:0; z-index:500; background:var(--ground);
+    display:none; flex-direction:column; align-items:center; justify-content:center; gap:24px;
+    transition:transform 1.05s cubic-bezier(.76,0,.24,1); will-change:transform; }
+  #loader::after { content:""; position:absolute; left:0; right:0; bottom:-2px; height:2px;
+    background:linear-gradient(90deg, transparent, var(--amber) 50%, transparent);
+    opacity:0; transition:opacity .4s ease; }
+  html.rm #loader.on { display:flex; }
+  #loader.done { transform:translateY(-102%); }
+  #loader.done::after { opacity:1; }
+  #loader .loader-mark, #loader .loader-word, #loader .loader-bar { transition:opacity .45s ease, transform .45s ease; }
+  #loader.exiting .loader-mark { opacity:0; transform:scale(1.14); }
+  #loader.exiting .loader-word { opacity:0; transform:translateY(16px); }
+  #loader.exiting .loader-bar { opacity:0; transform:translateY(10px); }
+  .loader-mark { height:112px; width:auto; mix-blend-mode:screen;
+    animation:loaderIn .9s cubic-bezier(.2,.8,.2,1) both; }
+  @keyframes loaderIn { from { opacity:0; transform:scale(.7) rotate(-8deg); } to { opacity:1; transform:none; } }
+  .loader-word { font-family:var(--syne); font-weight:800; font-size:19px; letter-spacing:.42em;
+    text-transform:uppercase; color:var(--ink); min-height:1.3em; }
+  .loader-word b { color:var(--amber); font-weight:800; }
+  .loader-bar { width:190px; height:1px; background:var(--hair); overflow:hidden; }
+  .loader-bar i { display:block; height:100%; background:var(--amber);
+    transform:translateX(-101%); animation:loadbar 3s cubic-bezier(.45,0,.2,1) forwards; }
+  @keyframes loadbar { to { transform:translateX(0); } }
+  @media (prefers-reduced-motion: reduce) { #loader { display:none !important; } }
+
+  /* ====== transisi elegan loader → halaman ====== */
+  html.rm.ready .portal-title { animation:titleIn 1.25s cubic-bezier(.22,.8,.24,1) .4s both; }
+  @keyframes titleIn { from { opacity:0; filter:blur(16px); } to { opacity:1; filter:blur(0); } }
+  html.rm.ready .portal-sub { animation:sharpIn 1.2s ease .62s both; }
+  @keyframes sharpIn { from { filter:blur(9px); } to { filter:blur(0); } }
+  html.rm.ready .edge-meta { animation:fadeDown 1s ease .85s both; }
+  html.rm.ready .nav-inner { animation:fadeDown .9s ease 1s both; }
+  @keyframes fadeDown { from { opacity:0; transform:translateY(-12px); } to { opacity:1; transform:none; } }
+  html.no-motion.ready .portal-title, html.no-motion.ready .portal-sub { filter:none; }
+
+  /* ================= RESPONSIVE SYSTEM ================= */
+  /* ≥1100px: desktop penuh (default styles) */
+
+  @media (max-width:1100px) {
+    .rrow { grid-template-columns:150px 1fr auto; gap:18px; }
+    .rel-grid { gap:48px; }
+  }
+
+  /* Tablet portrait & mobile besar */
+  @media (max-width:900px) {
+    .rel-grid { grid-template-columns:1fr; gap:54px; }
+    .st-grid { grid-template-columns:1fr; gap:24px; }
+    .st-num { order:-1; font-size:clamp(64px, 16vw, 130px); }
+    .nav-links li.hidem { display:none; }
+    .panel .meta { display:block; padding:130px 26px; }
+    .rrow { grid-template-columns:1fr auto; }
+    .rrow .rlabel { grid-column:1 / -1; }
+    .rrow .rlist { display:block; text-align:left; max-width:none; grid-column:1 / -1; margin-top:8px; }
+  }
+
+  /* Ponsel (iPhone / Android) */
+  @media (max-width:600px) {
+    .wrap { padding:0 18px; }
+    .nav-inner { padding:0 18px; }
+    .brand-mark { height:30px; }
+    .portal-title { max-width:94vw; }
+    .portal-title h1 { font-size:clamp(30px, 8.6vw, 40px); white-space:normal; line-height:1.04; }
+    .portal-title .half-l, .portal-title .half-r { display:block; }
+    .portal-sub { gap:10px 18px; padding:0 14px; flex-wrap:wrap; justify-content:center; }
+    .portal-sub .label { font-size:9.5px; letter-spacing:.12em; }
+    .edge-meta { padding:0 18px; }
+    .edge-top { top:68px; }
+    .edge-top .label:first-child { display:none; }
+    .edge-bottom { bottom:calc(22px + env(safe-area-inset-bottom)); }
+    .edge-bottom .label:first-child { max-width:60vw; overflow:hidden; text-overflow:ellipsis; white-space:nowrap; }
+    .hero { height:230vh; }
+    .c-avatar { min-height:300px; }
+    .avatar { width:120px; height:120px; border-radius:26px; }
+    .c-stat { padding:18px; }
+    .c-stat .n { font-size:1.8rem; }
+    .panel .meta { display:none; }
+    .statement { padding:90px 0; }
+    .releases { padding:96px 0 0; }
+    .roster { padding:90px 0 0; }
+    .dates { padding:10px 0 96px; }
+    .close { padding:96px 0 0; }
+    .close-grid { margin-bottom:44px; }
+    .rrow { padding:20px 4px; }
+    .rrow .rname { font-size:22px; }
+    .deck { width:min(340px, 88vw); }
+    .card .cinfo { padding:13px 14px; }
+    .card .cinfo .t { font-size:14px; }
+    .card:active { filter:brightness(1.15); }
+    .giant h3 { font-size:17vw; }
+    .footer-strip { flex-direction:column; gap:8px; align-items:center; }
+  }
+
+  /* Ponsel sangat kecil */
+  @media (max-width:360px) {
+    .portal-title h1 { font-size:24px; }
+    .portal-sub .label { letter-spacing:.08em; }
+  }
+
+  /* Tablet — wordmark satu baris lebih kecil */
+  @media (min-width:601px) and (max-width:900px) {
+    .portal-title h1 { font-size:clamp(40px, 5.8vw, 56px); }
+  }
+
+  /* Ponsel landscape */
+  @media (max-height:480px) and (orientation:landscape) {
+    .portal-title h1 { font-size:clamp(26px, 10.5vh, 44px); }
+    .portal-sub { margin-top:12px; }
+    .panel .meta { padding:84px 26px; }
+    .edge-top { display:none; }
+  }
+
+  /* Tablet besar / iPad pro */
+  @media (min-width:901px) and (max-width:1180px) {
+    .portal-title h1 { font-size:clamp(44px, 5.6vw, 70px); }
+  }
+
+  /* Safe area (notch iPhone, punch-hole Android) */
+  .nav-inner { padding-left:max(28px, env(safe-area-inset-left)); padding-right:max(28px, env(safe-area-inset-right)); }
+  .edge-meta { padding-left:max(34px, env(safe-area-inset-left)); padding-right:max(34px, env(safe-area-inset-right)); }
+  @supports (padding:max(0px)) {
+    .edge-bottom { bottom:calc(30px + env(safe-area-inset-bottom)); }
+  }
+
+  /* Sentuhan: hilangkan delay tap & hover-sticky di mobile */
+  a, .deck, .card { touch-action:manipulation; }
+  @media (hover:none) {
+    .nav-links a:hover { color:inherit; }
+    .nav-links a:active { color:var(--amber); }
+    .rrow:hover { background:transparent; padding-left:6px; }
+    .rrow:active { background:var(--ground-2); padding-left:18px; }
+  }
+</style>
+</head>
+<body>
+
+<!-- ============ LOADER ============ -->
+<div id="loader" aria-hidden="true">
+  <img class="loader-mark" src="assets/logo-mark.png" alt="" />
+  <div class="loader-word" id="loaderWord">Z<b>A</b>LANA</div>
+  <div class="loader-bar"><i></i></div>
+</div>
+<script>
+  (function(){
+    const rm = !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    document.documentElement.classList.add(rm ? "rm" : "no-motion");
+    if (rm) {
+      document.documentElement.classList.add("lock");
+      const l = document.getElementById("loader");
+      if (l) l.classList.add("on");
+    }
+  })();
+</script>
+
+<!-- ============ NAV ============ -->
+<nav>
+  <div class="nav-inner">
+    <a class="brand" href="#top" aria-label="Zalana — back to top">
+      <img class="brand-mark" src="assets/logo-mark.png" alt="Zalana logo" />
+    </a>
+    <ul class="nav-links">
+      <li class="hidem"><a href="#work">Work</a></li>
+      <li class="hidem"><a href="#stack">Stack</a></li>
+      <li class="hidem"><a href="#timeline">Timeline</a></li>
+      <li><a class="pill" href="https://github.com/zalana28" target="_blank" rel="noopener">GitHub ↗</a></li>
+    </ul>
+  </div>
+</nav>
+
+<!-- ============ PORTAL HERO ============ -->
+<header class="hero" id="top">
+  <div class="stage" id="stage">
+    <div class="art" aria-hidden="true">
+      <img src="assets/portrait.jpg" alt="" />
+    </div>
+
+    <div class="duotone" id="duotone"></div>
+    <div class="veil"></div>
+
+    <div class="panel panel-l" id="panelL">
+      <div class="meta">
+        <div class="label amber">Web3 / EVM Engineer</div>
+        <div class="label" style="margin-top:10px;">Indonesia — crypto native since 2018</div>
+      </div>
+    </div>
+    <div class="panel panel-r" id="panelR">
+      <div class="meta">
+        <div class="label teal">Open for work &amp; collabs</div>
+        <div class="label" style="margin-top:10px;"><span id="m-repos" class="num-roll">27</span> repos · <span id="m-followers" class="num-roll">94</span> followers</div>
+      </div>
+    </div>
+
+    <span class="dot-fly a" id="dotA"></span>
+    <span class="dot-fly t" id="dotT"></span>
+
+    <div class="portal-title" id="portalTitle">
+      <h1><span class="half-l" id="halfL">ZAKI</span> <span class="half-r" id="halfR">MAULANA<b>.</b></span></h1>
+      <div class="portal-sub" id="portalSub">
+        <span class="label">Solidity</span>
+        <span class="label amber">React · TypeScript</span>
+        <span class="label">Secure on-chain experiences</span>
+      </div>
+    </div>
+
+    <div class="edge-meta edge-top">
+      <span class="label">Portfolio — 2018 → 2026</span>
+      <span class="label" id="statusRoll">Scroll to open ↓</span>
+    </div>
+    <div class="edge-meta edge-bottom">
+      <span class="label">github.com/zalana28</span>
+      <span class="label teal">@zalana28</span>
+    </div>
+  </div>
+</header>
+
+<!-- ============ STATEMENT ============ -->
+<section class="statement">
+  <div class="st-floating" id="stFloat" aria-hidden="true">
+    <svg viewBox="0 0 300 300">
+      <defs><radialGradient id="cir" cx="40%" cy="35%" r="75%"><stop offset="0%" stop-color="#E8913C" stop-opacity=".8"/><stop offset="60%" stop-color="#2E6B72" stop-opacity=".5"/><stop offset="100%" stop-color="#0A0C0E"/></radialGradient></defs>
+      <circle cx="150" cy="150" r="150" fill="url(#cir)"/>
+      <circle cx="150" cy="150" r="98" fill="none" stroke="#EDE7DC" stroke-opacity=".25"/>
+      <circle cx="150" cy="150" r="6" fill="#EDE7DC" fill-opacity=".5"/>
+    </svg>
+  </div>
+  <div class="wrap st-grid">
+    <div class="reveal">
+      <div class="label amber sec-label" data-roll>Statement — 01</div>
+      <h2>Simplicity before <em>complexity</em> — no bug is too complex for a calm head.</h2>
+    </div>
+    <div class="st-num reveal" aria-hidden="true">01</div>
+  </div>
+</section>
+
+<!-- ============ WORK / DECK ============ -->
+<section class="releases" id="work">
+  <div class="wrap rel-grid">
+    <div class="reveal">
+      <div class="label teal sec-label" data-roll>Selected work — 02</div>
+      <h2>Six builds, straight from GitHub.</h2>
+      <p class="lede">A deck of featured repositories — flip through them. Each card pulls its language and stars live from the GitHub API, so this shelf is always up to date.</p>
+      <div class="btn-row">
+        <a class="pill" href="https://github.com/zalana28?tab=repositories" target="_blank" rel="noopener">All repositories</a>
+        <a class="pill ghost" href="#stack">My stack</a>
+      </div>
+    </div>
+    <div class="deck-zone reveal">
+      <div class="deck" id="deck" tabindex="0" role="listbox" aria-label="Project deck — use arrow keys to flip"></div>
+      <div class="deck-hint" id="deckHint">Drag · click · or use ← → keys</div>
+      <div class="deck-dots" id="deckDots" aria-hidden="true"></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ STACK ============ -->
+<section class="roster" id="stack">
+  <div class="wrap">
+    <div class="label amber sec-label reveal" data-roll>Stack — 03</div>
+    <div class="reveal">
+      <div class="rrow"><span class="label teal rlabel">Focus</span><span class="rname">On-chain</span><span class="rlist"><b>Solidity</b> · EVM · Security &amp; auditing · Bytecode · Base · Arc · Ronin · Arweave AO</span></div>
+      <div class="rrow"><span class="label teal rlabel">Interface</span><span class="rname">Frontend</span><span class="rlist"><b>TypeScript</b> · React · Next.js · Supabase · CSS</span></div>
+      <div class="rrow"><span class="label teal rlabel">Tooling</span><span class="rname">Infra &amp; AI</span><span class="rlist"><b>MCP servers</b> · AI agents · Python · CLI tooling</span></div>
+      <div class="rrow"><span class="label teal rlabel">Payments</span><span class="rname">Stablecoins</span><span class="rlist"><b>USDC</b> · Checkout · Invoicing · Cross-border settlement</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ TIMELINE ============ -->
+<section class="dates" id="timeline">
+  <div class="wrap">
+    <div class="label amber sec-label reveal" data-roll>Timeline — 04</div>
+    <table class="reveal">
+      <thead><tr><th>Year</th><th>Milestone</th><th>Focus</th><th>Era</th></tr></thead>
+      <tbody>
+        <tr><td>2018</td><td class="city">Crypto native<span class="sub">went down the rabbit hole</span></td><td>Research · Markets</td><td><span class="dcode">Origin</span></td></tr>
+        <tr><td>2023 →</td><td class="city">Full-stack &amp; dApps<span class="sub">playgrounds, apps, experiments</span></td><td>React · TypeScript</td><td><span class="dcode">Build</span></td></tr>
+        <tr><td>2024 →</td><td class="city">Deep into EVM security<span class="sub">MCP audit server · SOC triage agents</span></td><td>Solidity · Auditing</td><td><span class="dcode">Security</span></td></tr>
+        <tr><td>2025 →</td><td class="city">Hackathon streak<span class="sub">Base · Arc · Ronin — payments &amp; DEX MVPs</span></td><td>Shipping on-chain</td><td><span class="dcode">On-chain</span></td></tr>
+      </tbody>
+    </table>
+  </div>
+</section>
+
+<!-- ============ CLOSE ============ -->
+<section class="close" id="contact">
+  <div class="wrap">
+    <div class="close-grid reveal">
+      <div>
+        <div class="label teal sec-label" data-roll>Contact — 05</div>
+        <h2>Let's build<br />something <em>on-chain.</em></h2>
+        <p class="fineprint">Open for work, hackathons and collaborations — especially anything EVM, security, or stablecoin payments. Fastest way to reach me is GitHub.</p>
+      </div>
+      <div class="btn-row" style="padding-bottom:8px;">
+        <a class="pill" href="https://github.com/zalana28" target="_blank" rel="noopener">Say hi on GitHub</a>
+        <a class="pill ghost" href="#top">Back to top</a>
+      </div>
+    </div>
+    <div class="footer-strip">
+      <span>© 2026 Zaki Maulana</span>
+      <span>Indonesia</span>
+      <span>github.com/zalana28</span>
+    </div>
+  </div>
+  <div class="giant" aria-hidden="true"><h3>ZAKI MAULANA<b>.</b></h3></div>
+</section>
+
+<script>
+(function(){
+  const html = document.documentElement;
+  const reduced = html.classList.contains("no-motion");
+
+  /* ---------- PORTAL — bound to scroll position ---------- */
+  const hero = document.querySelector(".hero");
+  const art = document.querySelector(".stage .art");
+  const duotone = document.getElementById("duotone");
+  const panelL = document.getElementById("panelL");
+  const panelR = document.getElementById("panelR");
+  const title = document.getElementById("portalTitle");
+  const h1 = title.querySelector("h1");
+  const halfL = document.getElementById("halfL");
+  const halfR = document.getElementById("halfR");
+  const dotA = document.getElementById("dotA");
+  const dotT = document.getElementById("dotT");
+  const portalSub = document.getElementById("portalSub");
+  const stFloat = document.getElementById("stFloat");
+  const clamp = (v,a,b) => Math.min(b, Math.max(a, v));
+
+  function portalFrame(){
+    const rect = hero.getBoundingClientRect();
+    const total = rect.height - window.innerHeight;
+    const p = total > 0 ? clamp(-rect.top / total, 0, 1) : 0;
+
+    panelL.style.transform = `translateX(${(-p * 115).toFixed(3)}%)`;
+    panelR.style.transform = `translateX(${( p * 115).toFixed(3)}%)`;
+    art.style.transform = `scale(${(1.12 - 0.12 * p).toFixed(4)})`;
+    duotone.style.opacity = (0.16 * p).toFixed(3);
+
+    h1.style.letterSpacing = `${(0.01 - 0.04 * p).toFixed(4)}em`;
+    title.style.transform = `translate(-50%,-50%) scale(${(1 + 0.30 * p).toFixed(4)})`;
+    halfL.style.transform = `translateX(${(-p * 52).toFixed(2)}%)`;
+    halfR.style.transform = `translateX(${( p * 52).toFixed(2)}%)`;
+
+    dotA.style.transform = `translate(${(-p * 44).toFixed(2)}vw, ${(-p * 40).toFixed(2)}vh)`;
+    dotT.style.transform = `translate(${( p * 44).toFixed(2)}vw, ${( p * 40).toFixed(2)}vh)`;
+    portalSub.style.opacity = clamp(1 - p * 1.6, 0, 1).toFixed(3);
+
+    if (stFloat) {
+      const y = window.scrollY;
+      stFloat.style.transform = `translateY(${(y * 0.08).toFixed(1)}px) rotate(${(y * 0.02).toFixed(2)}deg)`;
+    }
+  }
+  if (reduced) {
+    portalFrame();
+  } else {
+    let ticking = false;
+    const onScroll = () => {
+      if (!ticking) { ticking = true; requestAnimationFrame(() => { portalFrame(); ticking = false; }); }
+    };
+    window.addEventListener("scroll", onScroll, { passive:true });
+    window.addEventListener("resize", onScroll);
+    portalFrame();
+  }
+
+  /* ---------- SLOT ROLL TEXT ---------- */
+  const GLYPHS = "ABCDEFGHIJKLMNOPQRSTUVWXYZ·—/↓↑↗";
+  function rollTo(el, to, { stagger = 26, dur = 520 } = {}) {
+    if (reduced) { el.textContent = to; el.dataset.rollText = to; return; }
+    const from = el.dataset.rollText ?? el.textContent;
+    el.dataset.rollText = to;
+    el.setAttribute("aria-label", to);
+    const len = Math.max(from.length, to.length);
+    el.textContent = "";
+    el.classList.add("roll");
+    const cols = [];
+    for (let i = 0; i < len; i++) {
+      const a = from[i] ?? " ";
+      const b = to[i] ?? " ";
+      const col = document.createElement("span");
+      col.className = "col";
+      col.style.setProperty("--dly", (i * stagger) + "ms");
+      col.style.setProperty("--dur", dur + "ms");
+      const r1 = document.createElement("span"); r1.textContent = a;
+      const r2 = document.createElement("span"); r2.textContent = b;
+      col.append(r1, r2);
+      el.append(col);
+      cols.push(col);
+    }
+    requestAnimationFrame(() => requestAnimationFrame(() => {
+      cols.forEach(c => c.style.transform = "translateY(-1.2em)");
+    }));
+  }
+  function scramble(el, { stagger = 20, dur = 320 } = {}) {
+    if (reduced || el.dataset.rolling) return;
+    const text = el.dataset.rollText ?? el.textContent;
+    el.dataset.rolling = "1";
+    const ghost = [...text].map(ch => ch === " " ? " " : GLYPHS[Math.floor(Math.random() * GLYPHS.length)]).join("");
+    rollTo(el, ghost, { stagger, dur });
+    setTimeout(() => {
+      delete el.dataset.rolling;
+      rollTo(el, text, { stagger, dur });
+    }, stagger * text.length + dur * 0.6);
+  }
+  document.querySelectorAll(".nav-links a:not(.pill)").forEach(a => {
+    a.addEventListener("mouseenter", () => scramble(a));
+    a.addEventListener("focus", () => scramble(a));
+  });
+
+  /* ---------- LOADER (3 detik) ---------- */
+  const loader = document.getElementById("loader");
+  if (loader && loader.classList.contains("on")) {
+    const loaderWord = document.getElementById("loaderWord");
+    setTimeout(() => scramble(loaderWord, { stagger: 55, dur: 460 }), 250);
+    const t0 = performance.now();
+    const DURATION = 3000;
+    (function close(){
+      const waited = performance.now() - t0;
+      if (waited >= DURATION) {
+        /* babak 1: isi loader melunak */
+        loader.classList.add("exiting");
+        loaderWord.innerHTML = "Z<b>A</b>LANA";
+        /* babak 2: tirai terangkat, hero masuk dari blur */
+        setTimeout(() => {
+          loader.classList.add("done");
+          html.classList.add("ready");
+          html.classList.remove("lock");
+        }, 480);
+        setTimeout(() => loader.remove(), 480 + 1150);
+      } else {
+        setTimeout(close, 100);
+      }
+    })();
+  }
+
+  /* hero status cycler */
+  const statusEl = document.getElementById("statusRoll");
+  const STATUS = ["Scroll to open ↓", "Drag the deck", "← → keys work", "Live from GitHub"];
+  let si = 0;
+  if (!reduced) setInterval(() => {
+    if (document.hidden) return;
+    si = (si + 1) % STATUS.length;
+    rollTo(statusEl, STATUS[si], { stagger: 22, dur: 480 });
+  }, 3400);
+
+  /* section labels roll in when revealed */
+  const rollIO = new IntersectionObserver(es => {
+    es.forEach(e => {
+      if (e.isIntersecting && !reduced) {
+        const el = e.target;
+        if (!el.dataset.rolled) {
+          el.dataset.rolled = "1";
+          scramble(el, { stagger: 24, dur: 380 });
+        }
+        rollIO.unobserve(el);
+      }
+    });
+  }, { threshold: .4 });
+  document.querySelectorAll("[data-roll]").forEach(el => rollIO.observe(el));
+
+  /* ---------- Reveal once ---------- */
+  if (!reduced && "IntersectionObserver" in window) {
+    const io = new IntersectionObserver(es => {
+      es.forEach(e => { if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } });
+    }, { threshold:.12 });
+    document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+  } else {
+    document.querySelectorAll(".reveal").forEach(el => el.classList.add("in"));
+  }
+
+  /* ---------- THROWABLE PROJECT DECK ---------- */
+  const PROJECTS = [
+    { name:"evm-mcp-auditor",    desc:"MCP server for EVM security auditing", lang:"TypeScript", stars:0, art:"t1" },
+    { name:"continuum",          desc:"SOC triage agent with memory",         lang:"Python",     stars:0, art:"t2" },
+    { name:"coco-dex",           desc:"Stablecoin-native DEX on Arc",         lang:"TypeScript", stars:2, art:"t3" },
+    { name:"flowbill-arc",       desc:"Gasless USDC invoicing on Arc",        lang:"TypeScript", stars:2, art:"t4" },
+    { name:"Settlio",            desc:"Cross-border B2B settlement in USDC",  lang:"TypeScript", stars:2, art:"t5" },
+    { name:"base-point",         desc:"QR-style USDC checkout on Base",       lang:"TypeScript", stars:2, art:"t6" }
+  ];
+  function cover(kind){
+    const P = {
+      t1:`<circle cx="200" cy="165" r="120" fill="none" stroke="#E8913C" stroke-width="1.5"/><circle cx="200" cy="165" r="80" fill="none" stroke="#2E6B72" stroke-width="1.5"/><circle cx="200" cy="165" r="6" fill="#EDE7DC"/><path d="M200 105 L247 190 L153 190 Z" fill="none" stroke="#EDE7DC" stroke-opacity=".3"/>`,
+      t2:`<rect x="110" y="65" width="180" height="180" fill="none" stroke="#2E6B72" stroke-width="1.5" transform="rotate(8 200 155)"/><rect x="140" y="95" width="120" height="120" fill="#E8913C" opacity=".18"/><circle cx="200" cy="155" r="14" fill="#EDE7DC" fill-opacity=".7"/>`,
+      t3:`<path d="M80 215 Q140 115 200 165 T320 115" fill="none" stroke="#E8913C" stroke-width="1.5"/><path d="M80 245 Q140 145 200 195 T320 145" fill="none" stroke="#2E6B72" stroke-width="1.5"/><circle cx="200" cy="165" r="5" fill="#EDE7DC"/>`,
+      t4:`<rect x="100" y="85" width="200" height="150" fill="none" stroke="#EDE7DC" stroke-opacity=".3"/><circle cx="200" cy="160" r="55" fill="#2E6B72" opacity=".35"/><circle cx="200" cy="160" r="55" fill="none" stroke="#E8913C" stroke-width="1.5"/><rect x="188" y="148" width="24" height="24" fill="none" stroke="#EDE7DC" stroke-opacity=".6"/>`,
+      t5:`<g stroke="#EDE7DC" stroke-opacity=".25"><line x1="100" y1="115" x2="300" y2="115"/><line x1="100" y1="155" x2="300" y2="155"/><line x1="100" y1="195" x2="300" y2="195"/></g><circle cx="140" cy="195" r="26" fill="#E8913C" opacity=".5"/><circle cx="260" cy="115" r="26" fill="#2E6B72" opacity=".6"/>`,
+      t6:`<circle cx="200" cy="160" r="110" fill="none" stroke="#2E6B72" stroke-width="1.5" stroke-dasharray="4 7"/><path d="M140 210 L200 90 L260 210 Z" fill="none" stroke="#E8913C" stroke-width="1.5"/><circle cx="200" cy="160" r="4" fill="#EDE7DC"/>`
+    };
+    return `<svg viewBox="0 0 400 330" preserveAspectRatio="xMidYMid slice"><rect width="400" height="330" fill="#0d1013"/>${P[kind]}</svg>`;
+  }
+
+  const deck = document.getElementById("deck");
+  const dotsBox = document.getElementById("deckDots");
+  const cards = PROJECTS.map(r => {
+    const el = document.createElement("a");
+    el.className = "card"; el.setAttribute("role","option");
+    el.href = `https://github.com/zalana28/${r.name}`;
+    el.target = "_blank"; el.rel = "noopener";
+    el.dataset.name = r.name;
+    el.innerHTML = `<div class="cover">${cover(r.art)}</div>
+      <div class="cinfo"><span class="t">${r.name}</span><span class="c">${r.lang} · ★ <span class="s">${r.stars}</span></span></div>`;
+    return el;
+  });
+  let order = [...cards];
+  function restack(){
+    order.forEach((el,i) => {
+      el.style.zIndex = i;
+      const d = order.length - 1 - i;
+      el.style.transform = `translate(${d * -7}px, ${d * 9}px) rotate(${d * 1.6 - 1.5}deg) scale(${1 - d * 0.022})`;
+      el.style.opacity = d > 4 ? "0" : "1";
+    });
+    dotsBox.innerHTML = cards.map((_,i) =>
+      `<i class="${i === order.length - 1 ? "on" : ""}"></i>`).join("");
+  }
+  cards.forEach(el => deck.appendChild(el));
+  restack();
+
+  const top = () => order[order.length - 1];
+  let drag = null;
+  let dragged = false;
+  const hintEl = document.getElementById("deckHint");
+  let hintTimer = null;
+  function announceThrow(name){
+    rollTo(hintEl, `Thrown — ${name}`, { stagger: 18, dur: 420 });
+    clearTimeout(hintTimer);
+    hintTimer = setTimeout(() => rollTo(hintEl, "Drag · click · or use ← → keys", { stagger: 14, dur: 420 }), 2200);
+  }
+  function throwCard(dir){
+    const el = top(); if (!el) return;
+    announceThrow(el.dataset.name);
+    el.style.transition = "transform .5s cubic-bezier(.2,.7,.3,1), opacity .5s";
+    el.style.transform = `translate(${dir * deck.offsetWidth * 1.3}px, -46px) rotate(${dir * 14}deg) scale(1.04)`;
+    el.style.opacity = "0";
+    setTimeout(() => {
+      order.pop();
+      order.unshift(el);
+      el.style.transition = "none";
+      restack();
+      void el.offsetWidth;
+    }, 480);
+  }
+  deck.addEventListener("pointerdown", e => {
+    const el = top(); if (!el) return;
+    drag = { el, x:e.clientX, y:e.clientY, dx:0 };
+    el.style.transition = "none";
+    deck.setPointerCapture(e.pointerId);
+  });
+  deck.addEventListener("pointermove", e => {
+    if (!drag) return;
+    drag.dx = e.clientX - drag.x;
+    const dy = (e.clientY - drag.y) * 0.4;
+    drag.el.style.transform =
+      `translate(${drag.dx}px, ${dy}px) rotate(${drag.dx * 0.06}deg) scale(1.03)`;
+  });
+  function release(){
+    if (!drag) return;
+    const { el, dx } = drag;
+    drag = null;
+    dragged = Math.abs(dx) > 8; /* drag nyata → cegah klik-link berikutnya */
+    el.style.transition = "";
+    if (Math.abs(dx) > deck.offsetWidth * 0.1) throwCard(dx > 0 ? 1 : -1);
+    else restack(); /* spring back */
+  }
+  deck.addEventListener("pointerup", release);
+  deck.addEventListener("pointercancel", release);
+  /* kartu adalah link — batalkan navigasi jika pointer ini baru saja drag */
+  deck.addEventListener("click", e => {
+    if (dragged) { e.preventDefault(); dragged = false; }
+  }, true);
+  deck.addEventListener("keydown", e => {
+    if (e.key === "ArrowRight") { e.preventDefault(); throwCard(1); }
+    if (e.key === "ArrowLeft")  { e.preventDefault(); throwCard(-1); }
+  });
+
+  /* ---------- LIVE GITHUB DATA ---------- */
+  (async () => {
+    try {
+      const u = await (await fetch("https://api.github.com/users/zalana28")).json();
+      if (u.public_repos != null) {
+        const rEl = document.getElementById("m-repos");
+        const fEl = document.getElementById("m-followers");
+        rEl.dataset.rollText = "0".repeat(String(u.public_repos).length);
+        fEl.dataset.rollText = "0".repeat(String(u.followers).length);
+        rollTo(rEl, String(u.public_repos), { stagger: 90, dur: 700 });
+        rollTo(fEl, String(u.followers), { stagger: 90, dur: 700 });
+      }
+    } catch {}
+    await Promise.all(cards.map(async el => {
+      try {
+        const r = await (await fetch(`https://api.github.com/repos/zalana28/${el.dataset.name}`)).json();
+        if (r.stargazers_count != null) el.querySelector(".s").textContent = r.stargazers_count;
+      } catch {}
+    }));
+  })();
+})();
+</script>
+</body>
+</html>
