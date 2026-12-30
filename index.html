@@ -130,6 +130,17 @@
   .releases .lede { color:var(--ink-2); font-size:15px; line-height:1.75; max-width:44ch; margin-bottom:34px; }
   .btn-row { display:flex; gap:12px; flex-wrap:wrap; }
 
+  .project-index { margin-top:20px; max-width:48ch; }
+  .project-index summary { width:fit-content; cursor:pointer; color:var(--ink-2); font-size:14px; }
+  .project-index summary::marker { color:var(--amber); }
+  .project-index ul { list-style:none; margin:12px 0 0; }
+  .project-index li { padding:9px 0; border-top:1px solid var(--hair); font-size:14px; }
+  .project-index a { color:var(--ink); text-underline-offset:.23em; }
+  .project-index .demo-link { margin-left:12px; color:var(--ink-2); font-size:12px; }
+  .project-index .project-desc { display:block; color:var(--ink-2); font-size:13px; line-height:1.55; margin-top:4px; }
+  .project-index :focus-visible, .card:focus-visible { outline:2px solid var(--amber); outline-offset:3px; }
+  .card .blurb { min-width:0; }
+  .card .blurb p { margin-top:5px; color:var(--ink-2); font-size:13px; line-height:1.45; }
   .deck-zone { display:flex; flex-direction:column; align-items:center; gap:20px; }
   .deck { position:relative; width:min(440px, 82vw); aspect-ratio:1; outline:none; touch-action:pan-y;
     cursor:grab; margin-bottom:44px; }
@@ -446,15 +457,64 @@
   <div class="wrap rel-grid">
     <div class="reveal">
       <div class="label teal sec-label" data-roll>Selected work — 02</div>
-      <h2>Six builds, straight from GitHub.</h2>
-      <p class="lede">A deck of featured repositories — flip through them. Each card pulls its language and stars live from the GitHub API, so this shelf is always up to date.</p>
+      <h2>Selected projects.</h2>
+      <p class="lede">Explore the code, replay a checkout bug, or follow an AI agent through a Sentry trace. Flip through the cards or browse the full list.</p>
       <div class="btn-row">
         <a class="pill" href="https://github.com/zalana28?tab=repositories" target="_blank" rel="noopener">All repositories</a>
         <a class="pill ghost" href="#stack">My stack</a>
       </div>
+      <details class="project-index" id="projectIndex">
+        <summary>Browse all projects</summary>
+        <ul>
+          <li data-art="t3" data-kind="HTML" data-repo="shortest-failure" data-stars="0">
+            <a class="project-link" href="https://github.com/zalana28/shortest-failure" target="_blank" rel="noopener">Shortest Failure</a><a class="demo-link" href="https://zalana28.github.io/shortest-failure/" target="_blank" rel="noopener" aria-label="Shortest Failure demo">Demo ↗</a>
+            <span class="project-desc">Replay a synthetic checkout to find the four steps that charged one order twice.</span>
+          </li>
+          <li data-art="t5" data-kind="Case study">
+            <a class="project-link" href="https://dev.to/zalana28/both-tools-told-the-truth-sentry-showed-why-my-agent-was-wrong-pcd" target="_blank" rel="noopener">FRANKENSTATE</a><a class="demo-link" href="https://frankenstate-judge-2026.vercel.app/" target="_blank" rel="noopener" aria-label="FRANKENSTATE demo">Demo ↗</a>
+            <span class="project-desc">Two correct tool reads, one wrong answer. Sentry traces show where the agent mixed database revisions.</span>
+          </li>
+          <li data-art="t1" data-kind="Python" data-repo="mitosis" data-stars="0">
+            <a class="project-link" href="https://github.com/zalana28/mitosis" target="_blank" rel="noopener">MITOSIS</a>
+            <span class="project-desc">Fork a running virtual machine, explore two futures, then merge selected changes.</span>
+          </li>
+          <li data-art="t4" data-kind="TypeScript" data-repo="aptama-app" data-stars="1">
+            <a class="project-link" href="https://github.com/zalana28/aptama-app" target="_blank" rel="noopener">APTAMA</a>
+            <span class="project-desc">A QR check-in app for community cleanups, with attendance records and CSV exports.</span>
+          </li>
+          <li data-art="t6" data-kind="JavaScript" data-repo="musd-x402-paywall" data-stars="0">
+            <a class="project-link" href="https://github.com/zalana28/musd-x402-paywall" target="_blank" rel="noopener">MUSD x402 Paywall</a>
+            <span class="project-desc">Let an agent pay per API request in MUSD on the Mezo testnet.</span>
+          </li>
+          <li data-art="t1" data-kind="TypeScript" data-repo="evm-mcp-auditor" data-stars="0">
+            <a class="project-link" href="https://github.com/zalana28/evm-mcp-auditor" target="_blank" rel="noopener">EVM MCP Auditor</a>
+            <span class="project-desc">MCP server for EVM security auditing.</span>
+          </li>
+          <li data-art="t2" data-kind="Python" data-repo="continuum" data-stars="0">
+            <a class="project-link" href="https://github.com/zalana28/continuum" target="_blank" rel="noopener">Continuum</a>
+            <span class="project-desc">SOC triage agent with memory.</span>
+          </li>
+          <li data-art="t3" data-kind="TypeScript" data-repo="coco-dex" data-stars="2">
+            <a class="project-link" href="https://github.com/zalana28/coco-dex" target="_blank" rel="noopener">Coco DEX</a>
+            <span class="project-desc">Stablecoin-native DEX on Arc.</span>
+          </li>
+          <li data-art="t4" data-kind="TypeScript" data-repo="flowbill-arc" data-stars="2">
+            <a class="project-link" href="https://github.com/zalana28/flowbill-arc" target="_blank" rel="noopener">FlowBill</a>
+            <span class="project-desc">Gasless USDC invoicing on Arc.</span>
+          </li>
+          <li data-art="t5" data-kind="TypeScript" data-repo="Settlio" data-stars="2">
+            <a class="project-link" href="https://github.com/zalana28/Settlio" target="_blank" rel="noopener">Settlio</a>
+            <span class="project-desc">Cross-border B2B settlement in USDC.</span>
+          </li>
+          <li data-art="t6" data-kind="TypeScript" data-repo="base-point" data-stars="2">
+            <a class="project-link" href="https://github.com/zalana28/base-point" target="_blank" rel="noopener">Base Point</a>
+            <span class="project-desc">QR-style USDC checkout on Base.</span>
+          </li>
+        </ul>
+      </details>
     </div>
     <div class="deck-zone reveal">
-      <div class="deck" id="deck" tabindex="0" role="listbox" aria-label="Project deck — use arrow keys to flip"></div>
+      <div class="deck" id="deck" tabindex="0" role="group" aria-label="Project deck. Use arrow keys to flip, or browse all projects."></div>
       <div class="deck-hint" id="deckHint">Drag · click · or use ← → keys</div>
       <div class="deck-dots" id="deckDots" aria-hidden="true"></div>
     </div>
@@ -676,14 +736,7 @@
   }
 
   /* ---------- THROWABLE PROJECT DECK ---------- */
-  const PROJECTS = [
-    { name:"evm-mcp-auditor",    desc:"MCP server for EVM security auditing", lang:"TypeScript", stars:0, art:"t1" },
-    { name:"continuum",          desc:"SOC triage agent with memory",         lang:"Python",     stars:0, art:"t2" },
-    { name:"coco-dex",           desc:"Stablecoin-native DEX on Arc",         lang:"TypeScript", stars:2, art:"t3" },
-    { name:"flowbill-arc",       desc:"Gasless USDC invoicing on Arc",        lang:"TypeScript", stars:2, art:"t4" },
-    { name:"Settlio",            desc:"Cross-border B2B settlement in USDC",  lang:"TypeScript", stars:2, art:"t5" },
-    { name:"base-point",         desc:"QR-style USDC checkout on Base",       lang:"TypeScript", stars:2, art:"t6" }
-  ];
+  const entries = [...document.querySelectorAll("#projectIndex li")];
   function cover(kind){
     const P = {
       t1:`<circle cx="200" cy="165" r="120" fill="none" stroke="#E8913C" stroke-width="1.5"/><circle cx="200" cy="165" r="80" fill="none" stroke="#2E6B72" stroke-width="1.5"/><circle cx="200" cy="165" r="6" fill="#EDE7DC"/><path d="M200 105 L247 190 L153 190 Z" fill="none" stroke="#EDE7DC" stroke-opacity=".3"/>`,
@@ -698,26 +751,42 @@
 
   const deck = document.getElementById("deck");
   const dotsBox = document.getElementById("deckDots");
-  const cards = PROJECTS.map(r => {
-    const el = document.createElement("a");
-    el.className = "card"; el.setAttribute("role","option");
-    el.href = `https://github.com/zalana28/${r.name}`;
-    el.target = "_blank"; el.rel = "noopener";
-    el.dataset.name = r.name;
-    el.innerHTML = `<div class="cover">${cover(r.art)}</div>
-      <div class="cinfo"><span class="t">${r.name}</span><span class="c">${r.lang} · ★ <span class="s">${r.stars}</span></span></div>`;
+  const cards = entries.map(item => {
+    const link = item.querySelector(".project-link");
+    const { repo, kind, art, stars } = item.dataset;
+    const el = link.cloneNode(false);
+    el.className = "card";
+    el.draggable = false;
+    el.dataset.name = link.textContent;
+    if (repo) el.dataset.repo = repo;
+    el.innerHTML = `<div class="cover" aria-hidden="true">${cover(art)}</div><div class="cinfo"><div class="blurb"><span class="t"></span><p></p></div><span class="c"></span></div>`;
+    el.querySelector(".t").textContent = link.textContent;
+    el.querySelector("p").textContent = item.querySelector(".project-desc").textContent;
+    const meta = el.querySelector(".c");
+    meta.textContent = kind;
+    if (repo) {
+      meta.append(" · ★ ");
+      const count = document.createElement("span");
+      count.className = "s";
+      count.textContent = stars;
+      meta.append(count);
+    }
     return el;
   });
-  let order = [...cards];
+  let order = [...cards].reverse();
+  let throwing = false;
   function restack(){
     order.forEach((el,i) => {
       el.style.zIndex = i;
       const d = order.length - 1 - i;
       el.style.transform = `translate(${d * -7}px, ${d * 9}px) rotate(${d * 1.6 - 1.5}deg) scale(${1 - d * 0.022})`;
       el.style.opacity = d > 4 ? "0" : "1";
+      el.tabIndex = d === 0 ? 0 : -1;
+      el.setAttribute("aria-hidden", String(d !== 0));
+      el.style.pointerEvents = d === 0 ? "auto" : "none";
     });
-    dotsBox.innerHTML = cards.map((_,i) =>
-      `<i class="${i === order.length - 1 ? "on" : ""}"></i>`).join("");
+    dotsBox.innerHTML = cards.map(card =>
+      `<i class="${card === order[order.length - 1] ? "on" : ""}"></i>`).join("");
   }
   cards.forEach(el => deck.appendChild(el));
   restack();
@@ -733,24 +802,27 @@
     hintTimer = setTimeout(() => rollTo(hintEl, "Drag · click · or use ← → keys", { stagger: 14, dur: 420 }), 2200);
   }
   function throwCard(dir){
-    const el = top(); if (!el) return;
+    const el = top(); if (!el || throwing) return;
+    throwing = true;
     announceThrow(el.dataset.name);
     el.style.transition = "transform .5s cubic-bezier(.2,.7,.3,1), opacity .5s";
     el.style.transform = `translate(${dir * deck.offsetWidth * 1.3}px, -46px) rotate(${dir * 14}deg) scale(1.04)`;
     el.style.opacity = "0";
     setTimeout(() => {
-      order.pop();
-      order.unshift(el);
+      if (dir > 0) order.unshift(order.pop());
+      else order.push(order.shift());
       el.style.transition = "none";
       restack();
+      throwing = false;
+      if (document.activeElement === el) deck.focus({ preventScroll:true });
       void el.offsetWidth;
     }, 480);
   }
   deck.addEventListener("pointerdown", e => {
-    const el = top(); if (!el) return;
+    const el = top(); if (!el || throwing || e.button !== 0) return;
     drag = { el, x:e.clientX, y:e.clientY, dx:0 };
     el.style.transition = "none";
-    deck.setPointerCapture(e.pointerId);
+    el.setPointerCapture(e.pointerId);
   });
   deck.addEventListener("pointermove", e => {
     if (!drag) return;
@@ -792,9 +864,9 @@
         rollTo(fEl, String(u.followers), { stagger: 90, dur: 700 });
       }
     } catch {}
-    await Promise.all(cards.map(async el => {
+    await Promise.all(cards.filter(el => el.dataset.repo).map(async el => {
       try {
-        const r = await (await fetch(`https://api.github.com/repos/zalana28/${el.dataset.name}`)).json();
+        const r = await (await fetch(`https://api.github.com/repos/zalana28/${el.dataset.repo}`)).json();
         if (r.stargazers_count != null) el.querySelector(".s").textContent = r.stargazers_count;
       } catch {}
     }));
